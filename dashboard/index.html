@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — Pre-TGE Intelligence</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#10B981" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="#10B981"/><line x1="16" y1="16" x2="26" y2="6" stroke="#38BDF8" stroke-width="2"/></svg>
+    <span class="brand-name">TOKEN LAUNCH RADAR</span>
+    <span class="tag">PRE-TGE INTELLIGENCE</span>
+    <span class="offline">OFFLINE READY</span>
+  </div>
+  <p class="subtitle">Pre-token DeFi protocols ranked by calibrated implied launch value, with a concrete airdrop farm plan for each one.</p>
+  <div class="kpis">
+    <div class="kpi"><span class="kpi-label">TRACKED PRE-TOKEN</span><span class="kpi-value" id="kpi-tracked">–</span></div>
+    <div class="kpi"><span class="kpi-label">COMBINED TVL</span><span class="kpi-value" id="kpi-tvl">–</span></div>
+    <div class="kpi"><span class="kpi-label">EST. IMPLIED VALUE</span><span class="kpi-value" id="kpi-implied">–</span></div>
+    <div class="kpi"><span class="kpi-label">TOP SECTOR</span><span class="kpi-value" id="kpi-sector">–</span></div>
+  </div>
+</header>
+<main>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search protocol…" autocomplete="off">
+    <select id="chain" aria-label="Filter by chain"></select>
+    <select id="category" aria-label="Filter by category"></select>
+    <select id="effort" aria-label="Filter by effort">
+      <option value="">Effort: All</option>
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select>
+    <label class="check"><input type="checkbox" id="watchlist-only"> Watchlist only</label>
+    <select id="sort" aria-label="Sort by">
+      <option value="implied">Sort: Implied value</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="growth">Sort: 7d growth</option>
+      <option value="alpha">Sort: Alpha Score</option>
+    </select>
+    <div class="tabs" role="tablist">
+      <button id="tab-board" class="tab active" data-tab="board">Board</button>
+      <button id="tab-live" class="tab" data-tab="live">Live tokens</button>
+    </div>
+  </div>
+  <p id="count" class="count"></p>
+  <div id="board-wrap">
+    <table id="board">
+      <thead><tr><th>RANK</th><th>PROTOCOL</th><th>CHAIN</th><th>TVL</th><th>7D</th><th>IMPLIED VALUE</th><th>ALPHA</th><th></th></tr></thead>
+      <tbody id="board-body"></tbody>
+    </table>
+  </div>
+  <div id="live-wrap" hidden>
+    <p class="live-note">Already trading — shown at market value, not model value. These protocols are excluded from the ranked board.</p>
+    <table id="live-table">
+      <thead><tr><th>PROTOCOL</th><th>CHAIN</th><th>TVL</th><th>MCAP</th><th>7D</th></tr></thead>
+      <tbody id="live-body"></tbody>
+    </table>
+  </div>
+  <section class="method">
+    <h2>How the ranking is computed</h2>
+    <p id="method-text"></p>
+    <table id="multiples"><thead><tr><th>CATEGORY</th><th>MCAP/TVL MULTIPLE</th><th>BASIS</th></tr></thead><tbody id="multiples-body"></tbody></table>
+    <p class="fine">Snapshot: 758 protocols as of 2026-11-14, floor $50M, watchlist 40. The board lists pre-token protocols only. MCAP is circulating market cap as reported by DefiLlama, not fully diluted valuation.</p>
+  </section>
+</main>
+<div id="detail" class="modal" hidden>
+  <div class="modal-panel">
+    <button id="detail-close" class="modal-close" aria-label="Close">✕</button>
+    <div id="detail-body"></div>
+  </div>
+</div>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
