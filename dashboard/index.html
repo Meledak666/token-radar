@@ -3,67 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Launch Radar — Pre-TGE Intelligence</title>
+<title>Token Launch Radar — calibrated pre-token value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">
-    <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#10B981" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="#10B981"/><line x1="16" y1="16" x2="26" y2="6" stroke="#38BDF8" stroke-width="2"/></svg>
-    <span class="brand-name">TOKEN LAUNCH RADAR</span>
-    <span class="tag">PRE-TGE INTELLIGENCE</span>
-    <span class="offline">OFFLINE READY</span>
+<header class="hero">
+  <div class="brandrow">
+    <svg class="logo" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#34d399" stroke-width="2"/><circle cx="16" cy="16" r="9" fill="none" stroke="#164e3a" stroke-width="1.5"/><circle cx="16" cy="16" r="3.5" fill="#34d399"/><line x1="16" y1="16" x2="27" y2="5" stroke="#38bdf8" stroke-width="2.5"/></svg>
+    <span class="brand">TOKEN LAUNCH RADAR</span>
+    <span class="tag">MODEL RADAR-3 · LIVE-CALIBRATED</span>
+    <span class="offline">OFFLINE · NO NETWORK</span>
   </div>
-  <p class="subtitle">Pre-token DeFi protocols ranked by calibrated implied launch value, with a concrete airdrop farm plan for each one.</p>
-  <div class="kpis">
-    <div class="kpi"><span class="kpi-label">TRACKED PRE-TOKEN</span><span class="kpi-value" id="kpi-tracked">–</span></div>
-    <div class="kpi"><span class="kpi-label">COMBINED TVL</span><span class="kpi-value" id="kpi-tvl">–</span></div>
-    <div class="kpi"><span class="kpi-label">EST. IMPLIED VALUE</span><span class="kpi-value" id="kpi-implied">–</span></div>
-    <div class="kpi"><span class="kpi-label">TOP SECTOR</span><span class="kpi-value" id="kpi-sector">–</span></div>
-  </div>
+  <h1>Pre-token protocols, valued like their listed peers.</h1>
+  <p class="sub">Every value below is calibrated at run time from the listed protocols inside the same sealed snapshot — a Huber-robust log-log regression (market cap grows slower than TVL) blended with shrunk category medians. No name is hard-coded, every rank carries an honest interval, and each protocol ships a concrete farm plan with capital, gas and hold time.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="podium" id="podium"></div>
 </header>
 <main>
   <div class="controls">
-    <input id="q" type="search" placeholder="Search protocol…" autocomplete="off">
-    <select id="chain" aria-label="Filter by chain"></select>
+    <input id="q" type="search" placeholder="Search protocol, category, chain…" autocomplete="off">
     <select id="category" aria-label="Filter by category"></select>
-    <select id="effort" aria-label="Filter by effort">
-      <option value="">Effort: All</option>
-      <option>Low</option>
-      <option>Medium</option>
-      <option>High</option>
+    <select id="chain" aria-label="Filter by chain"></select>
+    <select id="effort" aria-label="Filter by farm effort">
+      <option value="">Farm effort: all</option><option>Low</option><option>Medium</option><option>High</option>
     </select>
     <label class="check"><input type="checkbox" id="watchlist-only"> Watchlist only</label>
     <select id="sort" aria-label="Sort by">
-      <option value="implied">Sort: Implied value</option>
+      <option value="rank">Sort: implied value</option>
+      <option value="priority">Sort: farm priority</option>
+      <option value="readiness">Sort: readiness</option>
       <option value="tvl">Sort: TVL</option>
       <option value="growth">Sort: 7d growth</option>
-      <option value="alpha">Sort: Alpha Score</option>
     </select>
-    <div class="tabs" role="tablist">
-      <button id="tab-board" class="tab active" data-tab="board">Board</button>
-      <button id="tab-live" class="tab" data-tab="live">Live tokens</button>
+    <div class="tabs">
+      <button id="tab-board" class="tab active">Pre-token board</button>
+      <button id="tab-live" class="tab">Already trading</button>
     </div>
   </div>
   <p id="count" class="count"></p>
   <div id="board-wrap">
     <table id="board">
-      <thead><tr><th>RANK</th><th>PROTOCOL</th><th>CHAIN</th><th>TVL</th><th>7D</th><th>IMPLIED VALUE</th><th>ALPHA</th><th></th></tr></thead>
+      <thead><tr><th>#</th><th>Protocol</th><th>TVL · 7d</th><th>Implied value (interval)</th><th>Ready</th><th>Farm</th><th></th></tr></thead>
       <tbody id="board-body"></tbody>
     </table>
   </div>
   <div id="live-wrap" hidden>
-    <p class="live-note">Already trading — shown at market value, not model value. These protocols are excluded from the ranked board.</p>
+    <p class="live-note">These protocols already record a token, so they are <b>excluded from the ranked board</b> and shown at market value. They are the peer set the model calibrates on.</p>
     <table id="live-table">
-      <thead><tr><th>PROTOCOL</th><th>CHAIN</th><th>TVL</th><th>MCAP</th><th>7D</th></tr></thead>
+      <thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th><th>MCAP/TVL</th><th>7d</th></tr></thead>
       <tbody id="live-body"></tbody>
     </table>
   </div>
   <section class="method">
-    <h2>How the ranking is computed</h2>
-    <p id="method-text"></p>
-    <table id="multiples"><thead><tr><th>CATEGORY</th><th>MCAP/TVL MULTIPLE</th><th>BASIS</th></tr></thead><tbody id="multiples-body"></tbody></table>
-    <p class="fine">Snapshot: 758 protocols as of 2026-11-14, floor $50M, watchlist 40. The board lists pre-token protocols only. MCAP is circulating market cap as reported by DefiLlama, not fully diluted valuation.</p>
+    <h2>How the ranking is computed — and how well it backtests</h2>
+    <div id="method-text"></div>
+    <table id="calibration">
+      <thead><tr><th>Category</th><th>Listed peers</th><th>Median MCAP/TVL</th><th>Shrunk multiple used</th></tr></thead>
+      <tbody id="calibration-body"></tbody>
+    </table>
+    <p class="fine" id="method-fine"></p>
   </section>
 </main>
 <div id="detail" class="modal" hidden>
