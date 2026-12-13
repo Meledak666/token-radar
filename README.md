@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/token-radar-01/Meledak666/token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 [![reward](https://make.fun/badge/token-radar-01/Meledak666/token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
-Token Launch Radar ranks pre-token DeFi protocols by calibrated implied launch value and gives each a concrete airdrop farm plan.
+Token Launch Radar ranks pre-token DeFi protocols by implied launch value calibrated live from the listed peers inside the sealed snapshot: a Huber-robust log-log regression blended with shrunk category medians, honest value intervals, readiness scores, risk flags, and a concrete farm plan (capital, gas, hold time) for every protocol.
 
 ## Run it
 
